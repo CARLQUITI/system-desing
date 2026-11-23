@@ -37,9 +37,9 @@ class ServicioConCola:
 
     def reservar(self, estudiante, cancha, hora):
         if not self.repositorio.esta_libre(cancha, hora):
-            return "Ocupada"
+            return "ocupada"
         self.repositorio.registrar(estudiante, cancha, hora)
-        cuerpo = {"Estudiante": estudiante, "Chancha": cancha, "Hora": hora}
+        cuerpo = {"estudiante": estudiante, "cancha": cancha, "hora": hora}
         self.cola.publicar(cuerpo)
         return "confirmada"
                                            
@@ -55,8 +55,8 @@ class TrabajadorDeCorreo:
             mensaje = self.cola.recibir()
             if mensaje is None:
                 break
-            cuerpo = mensaje["Cuerpo"]
-            enviado = self.correo.enviar(cuerpo["Estudiante"], asunto_de_confirmacion(cuerpo))
+            cuerpo = mensaje["cuerpo"]
+            enviado = self.correo.enviar(cuerpo["estudiante"], asunto_de_confirmacion(cuerpo))
             if not enviado:
                 break
             self.cola.confirmar(mensaje["id"])

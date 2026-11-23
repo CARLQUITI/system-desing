@@ -55,12 +55,12 @@ class ServidorSinEstado:
         self.almacen = almacen
 
     def iniciar(self, estudiante, cancha):
-        clave = "Borrador: " + estudiante
-        self.almacen.guardar(clave,{"cancha": cancha, "hora": None})
+        clave = "borrador:" + estudiante
+        self.almacen.guardar(clave, {"cancha": cancha, "hora": None})
         return "ok"
 
     def elegir_hora(self, estudiante, hora):
-        clave = "borrador" + estudiante
+        clave = "borrador:" + estudiante
         borrador = self.almacen.leer(clave)
         if borrador is None:
             return "sin borrador"
@@ -71,13 +71,13 @@ class ServidorSinEstado:
         return "ok"
 
     def confirmar(self, estudiante):
-        clave = "borrador: " + estudiante
+        clave = "borrador:" + estudiante
         borrador = self.almacen.leer(clave)
         if borrador is None or borrador["hora"] is None:
             return "sin borrador"
         if not self.repositorio.esta_libre(borrador["cancha"], borrador["hora"]):
             return "ocupada"
         self.repositorio.registrar(estudiante, borrador["cancha"], borrador["hora"])
-        self.cola.publicar({"Estudiante": estudiante, "cancha": borrador["cancha"], "hora": borrador["hora"]})
+        self.cola.publicar({"estudiante": estudiante, "cancha": borrador["cancha"], "hora": borrador["hora"]})
         self.almacen.borrar(clave)
-        return "Confirmada"
+        return "confirmada"

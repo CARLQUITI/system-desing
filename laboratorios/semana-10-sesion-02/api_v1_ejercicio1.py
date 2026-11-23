@@ -43,12 +43,12 @@ class ApiReservaU:
     def crear_reserva(self, cuerpo):
         for campo in CAMPOS_DE_RESERVA:
             if campo not in cuerpo:
-                return Respuesta(404,{'error': 'faltan campos obligatorios'})
-        if cuerpo["canhca"] not in CANCHAS:
-            return Respuesta(404, {"Error": "Faltan Campos"})
-        if self.repositorio.ocupana(cuerpo["cancha"], cuerpo["fecha"], cuerpo["hora"]):
-            return Respuesta(404, {"Error": "hora ocupada"})
-        reserva = self.repositorio.crear(cuerpo["estudiante"], cuerpo["canhca"], cuerpo["fecha"], cuerpo["hora"])
+                return Respuesta(400, {"error": "faltan campos"})
+        if cuerpo["cancha"] not in CANCHAS:
+            return Respuesta(404, {"error": "cancha desconocida"})
+        if self.repositorio.ocupada(cuerpo["cancha"], cuerpo["fecha"], cuerpo["hora"]):
+            return Respuesta(409, {"error": "hora ocupada"})
+        reserva = self.repositorio.crear(cuerpo["estudiante"], cuerpo["cancha"], cuerpo["fecha"], cuerpo["hora"])
         return Respuesta(201, reserva)
 
     def crear_pago(self, cuerpo):

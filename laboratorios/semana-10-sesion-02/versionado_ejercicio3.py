@@ -49,14 +49,15 @@ def representar_v1(reserva):
     }
 
 
+
 def representar_v2(reserva):
-    return{
+    return {
         "id": reserva["id"],
         "estudiante": reserva["estudiante"],
         "cancha": reserva["cancha"],
         "fecha": reserva["fecha"],
         "inicio": texto_de_hora(reserva["hora"]),
-        "fin": texto_de_hora(reserva["hora"]+1)
+        "fin": texto_de_hora(reserva["hora"] + 1),
     }
 
 
@@ -108,12 +109,12 @@ class ApiVersionada:
             return Respuesta(400, {"error": "duracion no permitida"})
         hora = hora_de_texto(cuerpo["inicio"])
         if hora is None:
-            return Respuesta(400, {"error": "incio invalido"})
+            return Respuesta(400, {"error": "inicio invalido"})
         if cuerpo["cancha"] not in CANCHAS:
-            return Respuesta(400, {"error": "canchas desconocidas"})
+            return Respuesta(404, {"error": "cancha desconocida"})
         if self.repositorio.ocupada(cuerpo["cancha"], cuerpo["fecha"], hora):
-            return Respuesta(400, {"error": "hora no disponible"})
-        reserva = self.repositorio.crear(cuerpo["estudiate"], cuerpo["cancha"], cuerpo["fecha"], hora)
+            return Respuesta(409, {"error": "hora ocupada"})
+        reserva = self.repositorio.crear(cuerpo["estudiante"], cuerpo["cancha"], cuerpo["fecha"], hora)
         return Respuesta(201, representar_v2(reserva))
     
     def obtener_reserva_v2(self, id_reserva):

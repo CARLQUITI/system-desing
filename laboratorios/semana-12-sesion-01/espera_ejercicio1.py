@@ -78,13 +78,12 @@ class ListaDeEspera(ObservadorDeCalendario):
         self.esperando[franja].append(estudiante)
 
     def al_liberarse(self, cancha, franja):
-        if(len(self.esperando.get(franja, []))== 0):
+        if len(self.esperando.get(franja, [])) == 0:
             return
-        
+
         primero_alumno = self.esperando[franja].pop(0)
-        notificacion = f'Se libero{cancha} de la fecha: {franja.fecha} en el horario {franja}'
-        
-        self.notificador.enviar(primero_alumno, notificacion)
+        mensaje = f"Se libero {cancha} el {franja.fecha} de {franja.inicio} a {franja.fin}"
+        self.notificador.enviar(primero_alumno, mensaje)
 if __name__ == "__main__":
     print("Parte A: consultando")
     for intervalo in [30, 300]:

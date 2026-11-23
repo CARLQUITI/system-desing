@@ -24,9 +24,9 @@ class ApiDePagos:
         return Respuesta(404, {"error": "ruta desconocida"})
 
     def crear_pago(self, solicitud):
-        clave = solicitud.cabeceras.get("Indempotency-key")
+        clave = solicitud.cabeceras.get("Idempotency-Key")
         if not clave:
-             return Respuesta(400, {"error": "Falta indempotency-key"})
+            return Respuesta(400, {"error": "falta Idempotency-Key"})
         if clave in self.respuestas_guardadas:
             cuerpo_guardado, respuesta = self.respuestas_guardadas[clave]
             if cuerpo_guardado != solicitud.cuerpo:
@@ -35,8 +35,8 @@ class ApiDePagos:
         cuerpo = solicitud.cuerpo
         reserva = self.repositorio.buscar(cuerpo["reserva_id"])
         if reserva is None:
-            return Respuesta(404, {"error": "No existe reserva"})
-        id_cobro = self.pasarela.cobrar(reserva["estudiante"],cuerpo["monto"])
+            return Respuesta(404, {"error": "reserva desconocida"})
+        id_cobro = self.pasarela.cobrar(reserva["estudiante"], cuerpo["monto"])
         respuesta = Respuesta(201, {"id": id_cobro, "reserva_id": reserva["id"], "monto": cuerpo["monto"]})
         self.respuestas_guardadas[clave] = (dict(cuerpo), respuesta)
         return respuesta

@@ -23,11 +23,11 @@ class TrabajadorConfiable:
         mensaje = self.cola.recibir()
         if mensaje is None:
             return False
-        cuerpo = mensaje["Cuerpo"]
-        enviado = self.correo.enviar(cuerpo["Estudiante"], asunto_de_confirmacion(cuerpo))
+        cuerpo = mensaje["cuerpo"]
+        enviado = self.correo.enviar(cuerpo["estudiante"], asunto_de_confirmacion(cuerpo))
         if enviado:
             self.cola.confirmar(mensaje["id"])
         elif mensaje["intentos"] >= self.max_intentos:
             self.cola_de_muertos.publicar(cuerpo)
             self.cola.confirmar(mensaje["id"])
-            return True
+        return True

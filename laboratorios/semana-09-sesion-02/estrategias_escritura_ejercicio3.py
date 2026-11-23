@@ -16,16 +16,16 @@ class DisponibilidadWriteThrough:
         self.cache = {}
 
     def disponibilidad(self, cancha, fecha):
-       clave = (cancha, fecha)
-       if clave not in self.cache:
-            self.cache[clave] = self.repositorio.consultar_disponibilidad(canch, fecha)
+        clave = (cancha, fecha)
+        if clave not in self.cache:
+            self.cache[clave] = self.repositorio.consultar_disponibilidad(cancha, fecha)
         return self.cache[clave]
 
     def reservar(self, cancha, fecha, hora):
         libres = self.repositorio.consultar_disponibilidad(cancha, fecha)
         if hora not in libres:
-            return false
-        self.repostorio.registrar_reserva(cancha, fecha, hora)
+            return False
+        self.repositorio.registrar_reserva(cancha, fecha, hora)
         clave = (cancha, fecha)
         if clave in self.cache:
             self.cache[clave].remove(hora)
@@ -44,7 +44,7 @@ class VisitasWriteBack:
 
     def vaciar(self):
         for cancha, cantidad in self.pendientes.items():
-            self.repostorio.sumar_visitas(cancha, cantidad)
+            self.repositorio.sumar_visitas(cancha, cantidad)
         self.pendientes = {}
     
     def caer(self):
