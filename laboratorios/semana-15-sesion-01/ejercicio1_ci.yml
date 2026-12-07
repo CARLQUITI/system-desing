@@ -14,55 +14,35 @@ name: ReservaU, ejercicio 1
 # algo de la carpeta del laboratorio o este mismo archivo.
 on:
   push:
-    paths: 
-      - 'laboratorios/semana15-sesion-01/**'
+    paths:
+      - 'laboratorios/semana-15-sesion-01/**'
       - '.github/workflows/ejercicio1_ci.yml'
 
   pull_request:
-    paths: 
-      - 'laboratorios/semana15-sesion-01/**'
+    paths:
+      - 'laboratorios/semana-15-sesion-01/**'
       - '.github/workflows/ejercicio1_ci.yml'
 
 jobs:
-  pruebas_unitarias:
+  pruebas:
     runs-on: ubuntu-latest
-    default:
+    defaults:
       run:
-        working-directory: laboratorios/semana-15-sesion-01/
-    
+        working-directory: laboratorios/semana-15-sesion-01
+
     steps:
       - name: Bajar el codigo del commit
         uses: actions/checkout@v4
 
-      - name: Instalar python
+      # TODO 2: instalar Python 3.12, la misma version del devcontainer.
+      - name: Instalar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      
+
       - name: Instalar dependencias
         run: pip install -r ../../requirements.txt
-      
+
+      # TODO 3: correr las pruebas de ReservaU, con -v para ver cada una.
       - name: Correr las pruebas
         run: pytest -v
-
-  pruebas_e2e:
-    needs: pruebas_unitarias:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: laboratorios/semana15-sesion-01
-    steps:
-    - name: Bajar el codigo del commit
-      uses: actions/checkout@v4
-
-    - name: Instalar python
-      uses: actions/setup-python@v5
-      with:
-        python-version: "3.12"
-      
-    - name: Instalar dependencias
-      run: pip install -r ../../requirements.txt
-      
-    - name: Correr las pruebas
-        
-    
