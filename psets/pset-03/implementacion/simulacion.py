@@ -94,6 +94,7 @@ def construir_entorno(usar_sqlite: bool = False):
         "worker_pagos": worker_pagos,
         "pasarela": pasarela,
         "sms_sur": sms_sur,
+        "sedes": sedes,
         "servicios": servicios,
     }
 
@@ -239,6 +240,7 @@ def main():
     # ESCENARIO 5: Cache-aside (50 consultas + invalidación por evento)
     # -----------------------------------------------------------------
     print("\n--- ESCENARIO 5: Cache-aside (50 consultas + invalidación) ---")
+    reloj._actual = datetime(2026, 11, 18, 12, 0)
     cache.hits = 0
     cache.misses = 0
     repo.consultas_repositorio = 0
@@ -318,6 +320,7 @@ def main():
     # -----------------------------------------------------------------
     print("\n--- ESCENARIO 8: Reembolso (a tiempo) y Retención (no-show) vía Cola ---")
     # Reserva A (a tiempo -> reembolso)
+    reloj._actual = datetime(2026, 11, 19, 10, 0)
     ra = lb.enviar_http(
         "POST",
         "/v2/reservas",
